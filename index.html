@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parametarski Kalkulator | Optimizacija Smjese</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ucitavanje-kontejner" style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #444;">
+    <h3>Arhiva Receptura</h3>
+    <div style="display: flex; gap: 10px;">
+        <select id="arhiva-dropdown" style="flex: 1; padding: 5px; background-color: #222; color: #fff; border: 1px solid #555;">
+            <option value="">-- Odaberite recepturu za učitavanje --</option>
+        </select>
+        <button id="btn-ucitaj" style="padding: 5px 15px; background-color: #007bff; color: white; border: none; cursor: pointer;">Učitaj</button>
+    </div>
+</div>
+
+    <div class="app-container">
+        <main class="input-panel">
+            <h2>Ulazni Parametri (Receptura)</h2>
+            
+            <div class="ingredient-selector">
+                <select id="ingredient-dropdown">
+                    </select>
+                <button id="add-ingredient-btn">Dodaj sastojak</button>
+            </div>
+
+            <div id="active-ingredients-container">
+                </div>
+				
+				<div class="arhiva-kontejner" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #444;">
+    <h3>Arhiviranje Recepture</h3>
+    
+    <div style="margin-bottom: 10px;">
+        <label for="recept-naziv">Naziv recepture:</label>
+        <input type="text" id="recept-naziv" placeholder="npr. Pistacija V4" style="width: 100%; padding: 5px;">
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label for="recept-masa">Ciljana masa obrade (g):</label>
+        <input type="number" id="recept-masa" max="1500" placeholder="Max 1500g" style="width: 100%; padding: 5px;">
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label for="recept-biljeske">Tehnološke bilješke:</label>
+        <textarea id="recept-biljeske" rows="3" placeholder="Zapažanja o teksturi, temperaturi ekstrakcije..." style="width: 100%; padding: 5px;"></textarea>
+    </div>
+    
+    <button id="btn-arhiviraj" style="width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; cursor: pointer;">
+        Trajno spremi recepturu
+    </button>
+</div>
+        </main>
+
+        <aside class="dashboard-panel">
+            <h2>Analitički Dashboard</h2>
+            <div class="metric-box">
+                <span>Ukupna Masa:</span>
+                <span id="out-masa">0 g</span>
+            </div>
+            <div class="metric-box">
+                <span>Ukupna Suha Tvar:</span>
+                <span id="out-suha-tvar">0 %</span>
+            </div>
+            <div class="metric-box">
+    <span>PAC (Relativno / Apsolutno):</span>
+    <span id="out-pac">0 % / 0</span>
+</div>
+<div class="metric-box">
+    <span>POD (Relativno / Apsolutno):</span>
+    <span id="out-pod">0 % / 0</span>
+</div>
+
+            <div class="animacija-kontejner" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 40px; opacity: 0.8;">
+    <svg width="120" height="120" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <style>
+            .spin-slow { transform-origin: center; animation: spin 12s linear infinite; }
+            .spin-fast-reverse { transform-origin: center; animation: spin-reverse 6s linear infinite; }
+            @keyframes spin { 100% { transform: rotate(360deg); } }
+            @keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
+        </style>
+        
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#444" stroke-width="2" stroke-dasharray="10 4" class="spin-slow" />
+        
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#007bff" stroke-width="3" stroke-dasharray="15 10" class="spin-fast-reverse" />
+        
+        <path d="M50 25 L50 75 M25 50 L75 50 M32 32 L68 68 M32 68 L68 32" stroke="#e0e0e0" stroke-width="2" opacity="0.9"/>
+        <circle cx="50" cy="50" r="5" fill="#e0e0e0" />
+    </svg>
+    <p style="color: #666; font-size: 0.75rem; font-family: monospace; letter-spacing: 1px; margin-top: 15px; text-transform: uppercase;">
+        Sustav operativan
+    </p>
+</div>
+        </aside>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

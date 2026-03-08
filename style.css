@@ -1,0 +1,134 @@
+:root {
+    --bg-color: #121212;
+    --panel-bg: #1e1e1e;
+    --text-primary: #e0e0e0;
+    --accent: #007acc;
+    --border: #333;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100vh;
+}
+
+.input-panel, .dashboard-panel {
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+}
+
+.dashboard-panel {
+    background-color: var(--panel-bg);
+}
+
+.metric-box {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    background-color: #252525;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+.input-group label {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.input-group input {
+    width: 80px;
+    padding: 0.5rem;
+    background-color: #121212;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    text-align: right;
+    font-size: 1rem;
+    margin-right: 0.5rem;
+    border-radius: 4px;
+}
+
+.input-group input:focus {
+    outline: 1px solid var(--accent);
+}
+
+.ingredient-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.ingredient-selector select {
+    flex: 1;
+    padding: 0.5rem;
+    background-color: #121212;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.ingredient-selector button {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.ingredient-selector button:hover {
+    background-color: #005f9e;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #ff4444;
+    cursor: pointer;
+    font-size: 1.5rem;
+    margin-left: 0.5rem;
+    padding: 0 0.5rem;
+    transition: color 0.2s;
+}
+
+.remove-btn:hover {
+    color: #cc0000;
+}
+.export-button {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.export-button:hover {
+    background-color: #1b5e20;
+}
